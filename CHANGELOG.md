@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0
+
+- Prepare the first release without a prerelease suffix.
+- Add Rental extension-price quotes with `id` and `days`, plus optional operator tariff requests.
+- Preserve operator pricing, mixed multi-service results and string/integer rental expiry values.
+- Cover all 62 operations with wire-contract and local response tests; no paid API requests.
+
 ## 0.1.0-alpha.3
 
 - Add number reuse, phone readiness, and SMS reception start for Activation V2.

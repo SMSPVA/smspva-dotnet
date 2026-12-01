@@ -696,19 +696,37 @@
     "params": {
       "service": "opt20",
       "dtype": "week",
-      "dcount": 1
+      "dcount": 1,
+      "operator_prices": 1
     },
     "response": {
       "status": 1,
       "data": {
-        "dynamic": {
-          "service_name": "Fiverr",
-          "price": "0.20",
-          "procent_days": "30",
-          "procent": "30",
-          "day_step": "0.00",
-          "country": "KZ",
-          "phoneAmount": 79
+        "UK": {
+          "country": "UK",
+          "service": "opt20",
+          "phoneAmount": 18,
+          "totalCount": 18,
+          "count": {
+            "EE_UK": 18
+          },
+          "operator_prices": {
+            "EE_UK": {
+              "price_day": 1.2,
+              "day_step": 0,
+              "procent": 0,
+              "procent_days": 0,
+              "total_price": 8.4
+            }
+          },
+          "catalogue_rate": {
+            "operator": "EE_UK",
+            "price_day": 1.2,
+            "day_step": 0,
+            "procent": 0,
+            "procent_days": 0,
+            "total_price": 8.4
+          }
         }
       }
     },
@@ -757,32 +775,46 @@
     "method": "GET",
     "action": "getdataWithProviders",
     "params": {
-      "country": "KZ",
+      "country": "UK",
       "dtype": "week",
       "dcount": 1,
-      "extend": "1"
+      "extend": "1",
+      "operator_prices": 1
     },
     "response": {
       "status": 1,
       "data": {
         "services": [
           {
-            "name": "1cupis & okcupid & winline",
-            "service": "opt48",
-            "price_day": 5,
-            "img": "images/ico/cupis_okcupid_winline.ico",
-            "procent_days": 0,
-            "procent": 0,
-            "day_step": 0,
+            "service": "opt20",
+            "name": "WhatsApp",
             "count": {
-              "Claro_AR": 27
+              "EE_UK": 18,
+              "Vodafone_UK": 0
             },
-            "totalCount": 12
+            "totalCount": 18,
+            "operator_prices": {
+              "EE_UK": {
+                "price_day": 1.2,
+                "day_step": 0,
+                "procent": 0,
+                "procent_days": 0,
+                "total_price": 8.4
+              },
+              "Vodafone_UK": {
+                "price_day": 1.5,
+                "day_step": 0,
+                "procent": 0,
+                "procent_days": 0,
+                "total_price": 10.5
+              }
+            }
           }
         ],
-        "totalAmount": 1735,
+        "totalAmount": 18,
         "allOperators": [
-          "Claro_AR"
+          "EE_UK",
+          "Vodafone_UK"
         ]
       }
     },
@@ -816,20 +848,19 @@
     "method": "GET",
     "action": "getCountWithProviders",
     "params": {
-      "country": "KZ",
+      "country": "UK",
       "dtype": "week",
       "dcount": 1
     },
     "response": {
       "status": 1,
       "data": {
-        "opt48": {
+        "opt20": {
           "Amount": {
-            "Limbo_AT": 12,
-            "Tele2_AT": 1,
-            "yesss_AT": 69
+            "EE_UK": 18,
+            "Vodafone_UK": 3
           },
-          "Total": 82
+          "Total": 21
         }
       }
     },
@@ -910,19 +941,19 @@
     "params": {
       "dtype": "week",
       "dcount": 1,
-      "country": "KZ",
-      "service": "opt6",
-      "provider": "T-Mobile",
+      "country": "UK",
+      "service": "opt20",
+      "provider": "EE_UK",
       "partner_key": "partnerkeyhere"
     },
     "response": {
       "status": 1,
       "data": {
-        "id": 40370,
-        "pnumber": "9096037108",
-        "ccode": "+7",
-        "service": "opt6",
-        "until": "1587633960"
+        "id": 12345,
+        "pnumber": "7700900123",
+        "ccode": "+44",
+        "service": "opt20",
+        "until": 1796688000
       }
     },
     "auth": "required"
@@ -938,20 +969,23 @@
     "params": {
       "dtype": "week",
       "dcount": 1,
-      "country": "KZ",
-      "services": "opt6,opt7,opt8",
-      "provider": "T-Mobile",
+      "country": "UK",
+      "services": "opt20,opt77",
+      "provider": "EE_UK",
       "partner_key": "partnerkeyhere"
     },
     "response": {
       "status": 1,
-      "data": {
-        "id": 40370,
-        "pnumber": "9096037108",
-        "ccode": "+7",
-        "service": "opt6",
-        "until": "1587633960"
-      }
+      "data": [
+        {
+          "id": 12345,
+          "pnumber": "7700900123",
+          "ccode": "+44",
+          "service": "opt20",
+          "until": 1796688000
+        },
+        "NoNumbers"
+      ]
     },
     "auth": "required"
   },
@@ -1005,7 +1039,8 @@
           "canprolong": true,
           "canprolongmax": 162,
           "canprolonguntil": 1634883780,
-          "lastonline": 1586947920
+          "lastonline": 1586947920,
+          "provider": "EE_UK"
         }
       ]
     },
@@ -1059,6 +1094,26 @@
     "auth": "required"
   },
   {
+    "key": "rental.getProlongPrice",
+    "family": "rental",
+    "jsName": "getProlongPrice",
+    "pyName": "get_prolong_price",
+    "path": "/api/rent.php",
+    "method": "GET",
+    "action": "get_prolong_price",
+    "params": {
+      "id": 12345,
+      "days": 7
+    },
+    "response": {
+      "status": 1,
+      "data": {
+        "price": 8.4
+      }
+    },
+    "auth": "required"
+  },
+  {
     "key": "rental.prolong",
     "family": "rental",
     "jsName": "prolong",
@@ -1087,7 +1142,7 @@
     "params": {
       "id": 123,
       "dtype": "day",
-      "dcount": 5
+      "dcount": 3
     },
     "response": {
       "status": 1
@@ -1159,14 +1214,15 @@
     "response": {
       "status": 1,
       "data": {
-        "ccode": "LT",
-        "scode": "opt9",
-        "price": 1.5,
-        "sname": "Instagram",
-        "pnumber": "37067787324",
-        "outdays": 5,
-        "orderid": 857191,
-        "prolongTo": 30
+        "orderid": 12345,
+        "ccode": "UK",
+        "scode": "opt20",
+        "sname": "WhatsApp",
+        "pnumber": "7700900123",
+        "operator": "EE_UK",
+        "outdays": 2,
+        "prolongTo": 30,
+        "price": 38.4
       }
     },
     "auth": "required"
@@ -1185,7 +1241,7 @@
     "response": {
       "status": 1,
       "data": {
-        "id": 123456
+        "id": 12346
       }
     },
     "auth": "required"

@@ -2,7 +2,7 @@
   "version": 1,
   "sources": {
     "activation": "237cd2d9ab51b8958d1a1474bb02e1d430ddfbc86bcb7eb20a05d0ba25b73171",
-    "rental": "f827b7dc7dca866f9e4d62c00629e53a3eec9321ab91d600543eabce596b0a43",
+    "rental": "277cc73f1ff436d4c74da7c486e9c40949b1ee69c9ccdf95b7a371d58fe7552a",
     "email": "6535e673f8abdd399cd8c839ccb7d1da3a861392467f76321c6ad0d257f401a5"
   },
   "operations": {
@@ -733,6 +733,15 @@
             "type": "integer",
             "example": 1
           }
+        },
+        {
+          "name": "operator_prices",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "example": 1
+          }
         }
       ],
       "action": "get_country_by_service",
@@ -807,7 +816,7 @@
           "in": "query",
           "required": true,
           "schema": {
-            "example": "KZ",
+            "example": "UK",
             "type": "string"
           }
         },
@@ -836,6 +845,15 @@
           "schema": {
             "type": "string",
             "example": "1"
+          }
+        },
+        {
+          "name": "operator_prices",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "example": 1
           }
         }
       ],
@@ -902,7 +920,7 @@
           "in": "query",
           "required": true,
           "schema": {
-            "example": "KZ",
+            "example": "UK",
             "type": "string"
           }
         },
@@ -1065,7 +1083,7 @@
           "required": true,
           "schema": {
             "type": "string",
-            "example": "KZ"
+            "example": "UK"
           }
         },
         {
@@ -1074,7 +1092,7 @@
           "required": true,
           "schema": {
             "type": "string",
-            "example": "opt6"
+            "example": "opt20"
           }
         },
         {
@@ -1083,7 +1101,7 @@
           "required": false,
           "schema": {
             "type": "string",
-            "example": "T-Mobile"
+            "example": "EE_UK"
           }
         },
         {
@@ -1135,7 +1153,7 @@
           "required": true,
           "schema": {
             "type": "string",
-            "example": "KZ"
+            "example": "UK"
           }
         },
         {
@@ -1144,7 +1162,7 @@
           "required": true,
           "schema": {
             "type": "string",
-            "example": "opt6,opt7,opt8"
+            "example": "opt20,opt77"
           }
         },
         {
@@ -1153,7 +1171,7 @@
           "required": false,
           "schema": {
             "type": "string",
-            "example": "T-Mobile"
+            "example": "EE_UK"
           }
         },
         {
@@ -1288,6 +1306,40 @@
       "noStock": false,
       "stateful": false
     },
+    "rental.getProlongPrice": {
+      "family": "rental",
+      "jsName": "getProlongPrice",
+      "pyName": "get_prolong_price",
+      "slug": "prolong-price",
+      "path": "/api/rent.php",
+      "method": "GET",
+      "baseUrl": "https://smspva.com",
+      "auth": "required",
+      "params": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "example": 12345
+          }
+        },
+        {
+          "name": "days",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "example": 7
+          }
+        }
+      ],
+      "action": "get_prolong_price",
+      "pending": false,
+      "noStock": false,
+      "stateful": false
+    },
     "rental.prolong": {
       "family": "rental",
       "jsName": "prolong",
@@ -1356,7 +1408,10 @@
           "required": true,
           "schema": {
             "example": "day",
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "day"
+            ]
           }
         },
         {
@@ -1364,8 +1419,10 @@
           "in": "query",
           "required": true,
           "schema": {
-            "example": 5,
-            "type": "integer"
+            "example": 3,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
           }
         }
       ],
