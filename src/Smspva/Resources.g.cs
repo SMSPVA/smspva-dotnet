@@ -177,6 +177,10 @@ public sealed partial class RentalResource
     public Task<JsonElement> GetSmsAsync(RentalGetSmsRequest request, RequestOptions? options = null, CancellationToken cancellationToken = default)
         => _client.RequestAsync("rental.getSms", request.ToParameters(), options, cancellationToken);
 
+    /// <summary>GET /api/rent.php?method=get_prolong_price. Read operation.</summary>
+    public Task<JsonElement> GetProlongPriceAsync(RentalGetProlongPriceRequest request, RequestOptions? options = null, CancellationToken cancellationToken = default)
+        => _client.RequestAsync("rental.getProlongPrice", request.ToParameters(), options, cancellationToken);
+
     /// <summary>GET /api/rent.php?method=prolong. Changes state or may incur charges.</summary>
     public Task<JsonElement> ProlongAsync(RentalProlongRequest request, RequestOptions? options = null, CancellationToken cancellationToken = default)
         => _client.RequestAsync("rental.prolong", request.ToParameters(), options, cancellationToken);

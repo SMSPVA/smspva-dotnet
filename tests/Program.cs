@@ -67,8 +67,8 @@ foreach(var fixture in fixtures.EnumerateArray()) {
     Check(actual.Headers.GetValueOrDefault("Connection")=="close","connection replay guard missing");
     tests++;
 }
-Check(tests==61 && seen.Count==61,"all methods must be covered exactly once");
-Console.WriteLine("PASS: all 61 named methods preserve wire contracts and response JSON");
+Check(tests==62 && seen.Count==62,"all methods must be covered exactly once");
+Console.WriteLine("PASS: all 62 named methods preserve wire contracts and response JSON");
 
 var status=HttpStatusCode.OK;
 var body="{\"status\":1,\"data\":[]}";
@@ -165,7 +165,7 @@ try {
     await server;
 } finally {listener.Stop();}
 tests++;
-Console.WriteLine($"PASS: {tests} checks (61 wire cases + auth, pending/no-stock, errors, validation, timeout, cancellation, expiry, real default HTTP transport)");
+Console.WriteLine($"PASS: {tests} checks (62 wire cases + auth, pending/no-stock, errors, validation, timeout, cancellation, expiry, real default HTTP transport)");
 
 sealed class FakeHandler(Func<HttpRequestMessage,CancellationToken,Task<HttpResponseMessage>> send) : HttpMessageHandler
 {

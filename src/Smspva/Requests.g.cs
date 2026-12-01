@@ -177,11 +177,13 @@ public sealed record ActivationBlockNumberRequest([property: JsonPropertyName("o
 public sealed record RentalGetCountriesByServiceRequest([property: JsonPropertyName("service")] string Service, [property: JsonPropertyName("dtype")] string Dtype) : ISmspvaRequest
 {
     [JsonPropertyName("dcount")] public long? Dcount { get; init; }
+    [JsonPropertyName("operator_prices")] public long? OperatorPrices { get; init; }
     public IReadOnlyDictionary<string, object?> ToParameters() => new Dictionary<string, object?>
     {
         ["service"] = Service,
         ["dtype"] = Dtype,
         ["dcount"] = Dcount,
+        ["operator_prices"] = OperatorPrices,
     };
 }
 
@@ -204,12 +206,14 @@ public sealed record RentalGetDataWithProvidersRequest([property: JsonPropertyNa
     [JsonPropertyName("dtype")] public string? Dtype { get; init; }
     [JsonPropertyName("dcount")] public long? Dcount { get; init; }
     [JsonPropertyName("extend")] public string? Extend { get; init; }
+    [JsonPropertyName("operator_prices")] public long? OperatorPrices { get; init; }
     public IReadOnlyDictionary<string, object?> ToParameters() => new Dictionary<string, object?>
     {
         ["country"] = Country,
         ["dtype"] = Dtype,
         ["dcount"] = Dcount,
         ["extend"] = Extend,
+        ["operator_prices"] = OperatorPrices,
     };
 }
 
@@ -312,6 +316,15 @@ public sealed record RentalGetSmsRequest([property: JsonPropertyName("id")] long
     public IReadOnlyDictionary<string, object?> ToParameters() => new Dictionary<string, object?>
     {
         ["id"] = Id,
+    };
+}
+
+public sealed record RentalGetProlongPriceRequest([property: JsonPropertyName("id")] long Id, [property: JsonPropertyName("days")] long Days) : ISmspvaRequest
+{
+    public IReadOnlyDictionary<string, object?> ToParameters() => new Dictionary<string, object?>
+    {
+        ["id"] = Id,
+        ["days"] = Days,
     };
 }
 
