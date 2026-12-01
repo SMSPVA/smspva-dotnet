@@ -1,11 +1,25 @@
 $ErrorActionPreference = 'Stop'
 $sdkRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+if (git -C $sdkRoot status --porcelain) { throw 'Release checks require a clean working tree' }
+$expectedCommit = (git -C $sdkRoot rev-parse HEAD).Trim()
+if ($LASTEXITCODE -ne 0) { throw 'Could not determine the release commit' }
+[xml]$project = Get-Content -LiteralPath (Join-Path $sdkRoot 'src/Smspva/Smspva.csproj') -Raw
+$version = [string]$project.Project.PropertyGroup.Version
+$archive = [IO.Compression.ZipFile]::OpenRead((Join-Path $sdkRoot "artifacts/Smspva.Sdk.$version.nupkg"))
+try {
+    $entry = $archive.Entries | Where-Object { $_.FullName.EndsWith('.nuspec') } | Select-Object -First 1
+    if (!$entry) { throw 'Package metadata is missing' }
+    $reader = [IO.StreamReader]::new($entry.Open())
+    try { [xml]$metadata = $reader.ReadToEnd() } finally { $reader.Dispose() }
+    if ([string]$metadata.package.metadata.version -ne $version) { throw 'Packaged version differs from the project' }
+    if ([string]$metadata.package.metadata.repository.commit -ne $expectedCommit) { throw 'Packaged source commit differs from HEAD; repack from the clean release commit' }
+} finally { $archive.Dispose() }
 $smokePath = Join-Path $sdkRoot '.checks/consumer'
 New-Item -ItemType Directory -Force -Path $smokePath | Out-Null
 @'
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
-  <ItemGroup><PackageReference Include="Smspva.Sdk" Version="0.1.0" /></ItemGroup>
+  <ItemGroup><PackageReference Include="Smspva.Sdk" Version="0.1.1" /></ItemGroup>
 </Project>
 '@ | Set-Content -LiteralPath (Join-Path $smokePath 'Consumer.csproj')
 @'

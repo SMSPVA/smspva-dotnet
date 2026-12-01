@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Correct the NuGet package repository commit metadata by packing from a clean release commit.
+- Check the packaged version and source commit before accepting an installed-package smoke test.
+- API behavior is unchanged from 0.1.0.
+
 ## 0.1.0
 
 - Prepare the first release without a prerelease suffix.

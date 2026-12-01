@@ -5,7 +5,7 @@ Official C# and .NET client for [SMSPVA](https://smspva.com/), a service for rec
 ## Installation
 
 ```sh
-dotnet add package Smspva.Sdk --version 0.1.0
+dotnet add package Smspva.Sdk --version 0.1.1
 ```
 
 [Sign in to your SMSPVA account](https://smspva.com/signin.html), open **Profile and ApiKey**, and set **`SMSPVA_API_KEY`** in your server environment. Keep it out of source control. The example reads your balance and reference lists; it does not create an order.
