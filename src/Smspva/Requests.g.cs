@@ -178,12 +178,14 @@ public sealed record RentalGetCountriesByServiceRequest([property: JsonPropertyN
 {
     [JsonPropertyName("dcount")] public long? Dcount { get; init; }
     [JsonPropertyName("operator_prices")] public long? OperatorPrices { get; init; }
+    [JsonPropertyName("voicecount")] public long? VoiceCount { get; init; }
     public IReadOnlyDictionary<string, object?> ToParameters() => new Dictionary<string, object?>
     {
         ["service"] = Service,
         ["dtype"] = Dtype,
         ["dcount"] = Dcount,
         ["operator_prices"] = OperatorPrices,
+        ["voicecount"] = VoiceCount,
     };
 }
 
@@ -207,6 +209,7 @@ public sealed record RentalGetDataWithProvidersRequest([property: JsonPropertyNa
     [JsonPropertyName("dcount")] public long? Dcount { get; init; }
     [JsonPropertyName("extend")] public string? Extend { get; init; }
     [JsonPropertyName("operator_prices")] public long? OperatorPrices { get; init; }
+    [JsonPropertyName("voicecount")] public long? VoiceCount { get; init; }
     public IReadOnlyDictionary<string, object?> ToParameters() => new Dictionary<string, object?>
     {
         ["country"] = Country,
@@ -214,6 +217,7 @@ public sealed record RentalGetDataWithProvidersRequest([property: JsonPropertyNa
         ["dcount"] = Dcount,
         ["extend"] = Extend,
         ["operator_prices"] = OperatorPrices,
+        ["voicecount"] = VoiceCount,
     };
 }
 
@@ -233,11 +237,13 @@ public sealed record RentalGetCountWithProvidersRequest([property: JsonPropertyN
 {
     [JsonPropertyName("dtype")] public string? Dtype { get; init; }
     [JsonPropertyName("dcount")] public long? Dcount { get; init; }
+    [JsonPropertyName("voicecount")] public long? VoiceCount { get; init; }
     public IReadOnlyDictionary<string, object?> ToParameters() => new Dictionary<string, object?>
     {
         ["country"] = Country,
         ["dtype"] = Dtype,
         ["dcount"] = Dcount,
+        ["voicecount"] = VoiceCount,
     };
 }
 
@@ -265,6 +271,7 @@ public sealed record RentalCreateRequest([property: JsonPropertyName("dtype")] s
 {
     [JsonPropertyName("provider")] public string? Provider { get; init; }
     [JsonPropertyName("partner_key")] public string? PartnerKey { get; init; }
+    [JsonPropertyName("voice")] public long? Voice { get; init; }
     public IReadOnlyDictionary<string, object?> ToParameters() => new Dictionary<string, object?>
     {
         ["dtype"] = Dtype,
@@ -273,6 +280,7 @@ public sealed record RentalCreateRequest([property: JsonPropertyName("dtype")] s
         ["service"] = Service,
         ["provider"] = Provider,
         ["partner_key"] = PartnerKey,
+        ["voice"] = Voice,
     };
 }
 
@@ -280,6 +288,7 @@ public sealed record RentalCreateMultiRequest([property: JsonPropertyName("dtype
 {
     [JsonPropertyName("provider")] public string? Provider { get; init; }
     [JsonPropertyName("partner_key")] public string? PartnerKey { get; init; }
+    [JsonPropertyName("voice")] public long? Voice { get; init; }
     public IReadOnlyDictionary<string, object?> ToParameters() => new Dictionary<string, object?>
     {
         ["dtype"] = Dtype,
@@ -288,6 +297,7 @@ public sealed record RentalCreateMultiRequest([property: JsonPropertyName("dtype
         ["services"] = Services,
         ["provider"] = Provider,
         ["partner_key"] = PartnerKey,
+        ["voice"] = Voice,
     };
 }
 

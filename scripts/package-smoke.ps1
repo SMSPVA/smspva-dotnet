@@ -16,12 +16,12 @@ try {
 } finally { $archive.Dispose() }
 $smokePath = Join-Path $sdkRoot '.checks/consumer'
 New-Item -ItemType Directory -Force -Path $smokePath | Out-Null
-@'
+@"
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
-  <ItemGroup><PackageReference Include="Smspva.Sdk" Version="0.1.1" /></ItemGroup>
+  <ItemGroup><PackageReference Include="Smspva.Sdk" Version="[$version]" /></ItemGroup>
 </Project>
-'@ | Set-Content -LiteralPath (Join-Path $smokePath 'Consumer.csproj')
+"@ | Set-Content -LiteralPath (Join-Path $smokePath 'Consumer.csproj')
 @'
 <configuration><packageSources><clear/><add key="local" value="../../artifacts" /></packageSources></configuration>
 '@ | Set-Content -LiteralPath (Join-Path $smokePath 'NuGet.Config')

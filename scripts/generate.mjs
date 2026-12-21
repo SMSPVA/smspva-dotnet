@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 const root = new URL('../', import.meta.url);
 const manifest = JSON.parse(await readFile(new URL('../tests/contracts.json', import.meta.url), 'utf8'));
 const pascal = value => value[0].toUpperCase() + value.slice(1);
-const property = name => ({orderid:'OrderId',partnerkey:'PartnerKey',partner_key:'PartnerKey'}[name] ?? name.split('_').map(pascal).join(''));
+const property = name => ({orderid:'OrderId',partnerkey:'PartnerKey',partner_key:'PartnerKey',voicecount:'VoiceCount'}[name] ?? name.split('_').map(pascal).join(''));
 const type = p => p.schema.type === 'integer' ? 'long' : 'string';
 let requests = '// Generated from sdk/contracts.json.\n#nullable enable\nusing System.Text.Json.Serialization;\nnamespace Smspva;\n\n';
 let resources = '// Generated from sdk/contracts.json.\n#nullable enable\nusing System.Text.Json;\nnamespace Smspva;\n\n';

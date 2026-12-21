@@ -2,7 +2,7 @@
   "version": 1,
   "sources": {
     "activation": "237cd2d9ab51b8958d1a1474bb02e1d430ddfbc86bcb7eb20a05d0ba25b73171",
-    "rental": "277cc73f1ff436d4c74da7c486e9c40949b1ee69c9ccdf95b7a371d58fe7552a",
+    "rental": "3489e8a59bc10b60b5eaf73b9b2c492b94aa600badb19c650e8112810ac8e4ea",
     "email": "6535e673f8abdd399cd8c839ccb7d1da3a861392467f76321c6ad0d257f401a5"
   },
   "operations": {
@@ -742,6 +742,20 @@
             "type": "integer",
             "example": 1
           }
+        },
+        {
+          "name": "voicecount",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "default": 0,
+            "example": 1
+          }
         }
       ],
       "action": "get_country_by_service",
@@ -855,6 +869,20 @@
             "type": "integer",
             "example": 1
           }
+        },
+        {
+          "name": "voicecount",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "default": 0,
+            "example": 1
+          }
         }
       ],
       "action": "getdataWithProviders",
@@ -940,6 +968,20 @@
           "schema": {
             "example": 1,
             "type": "integer"
+          }
+        },
+        {
+          "name": "voicecount",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "default": 0,
+            "example": 1
           }
         }
       ],
@@ -1112,6 +1154,21 @@
             "type": "string",
             "example": "partnerkeyhere"
           }
+        },
+        {
+          "name": "voice",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "enum": [
+              -1,
+              0,
+              1
+            ],
+            "default": 0,
+            "example": 1
+          }
         }
       ],
       "action": "create",
@@ -1181,6 +1238,21 @@
           "schema": {
             "type": "string",
             "example": "partnerkeyhere"
+          }
+        },
+        {
+          "name": "voice",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "enum": [
+              -1,
+              0,
+              1
+            ],
+            "default": 0,
+            "example": 1
           }
         }
       ],
