@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- Add optional Rental `voice` and `voicecount` filters. Existing calls omit both by default.
+- Preserve voice availability by country or operator and the nullable `orders` voice flag.
+
 ## 0.1.1
 
 - Correct the NuGet package repository commit metadata by packing from a clean release commit.

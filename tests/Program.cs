@@ -76,6 +76,14 @@ var calls=0;
 using var edgeHandler=new FakeHandler((request,_) => { calls++; seen.Add((request.Method.Method,request.RequestUri!,request.Headers.ToDictionary(h=>h.Key,h=>string.Join(",",h.Value),StringComparer.OrdinalIgnoreCase))); return Task.FromResult(new HttpResponseMessage(status){Content=new StringContent(body)}); });
 using var edgeHttp=new HttpClient(edgeHandler){Timeout=Timeout.InfiniteTimeSpan};
 using var edge=new SmspvaClient(secret,httpClient:edgeHttp);
+foreach (long? mode in new long?[]{null, -1, 0, 1}) {
+    await edge.Rental.CreateAsync(new RentalCreateRequest("week", 1, "UK", "opt20"){Voice=mode, Provider="EE_UK"});
+    var query = seen[^1].Uri.Query;
+    Check(mode is null ? !query.Contains("voice=") : query.Contains($"voice={mode}"), "rental voice changed");
+}
+await Throws<ValidationException>(()=>edge.Rental.CreateAsync(new RentalCreateRequest("week",1,"UK","opt20"){Voice=2}));
+await Throws<ValidationException>(()=>edge.Rental.GetCountWithProvidersAsync(new RentalGetCountWithProvidersRequest("UK"){VoiceCount=-1}));
+tests++;
 await edge.Email.GetDataAsync(new EmailGetDataRequest {Pcode=""});
 Check(!seen[^1].Uri.Query.Contains("pcode",StringComparison.Ordinal),"empty pcode must be omitted");
 await edge.Rental.GetCountriesAsync(options:new RequestOptions{UseApiKey=false});

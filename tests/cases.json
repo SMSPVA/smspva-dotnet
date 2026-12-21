@@ -697,7 +697,8 @@
       "service": "opt20",
       "dtype": "week",
       "dcount": 1,
-      "operator_prices": 1
+      "operator_prices": 1,
+      "voicecount": 1
     },
     "response": {
       "status": 1,
@@ -726,6 +727,9 @@
             "procent": 0,
             "procent_days": 0,
             "total_price": 8.4
+          },
+          "voiceCount": {
+            "EE_UK": 6
           }
         }
       }
@@ -779,7 +783,8 @@
       "dtype": "week",
       "dcount": 1,
       "extend": "1",
-      "operator_prices": 1
+      "operator_prices": 1,
+      "voicecount": 1
     },
     "response": {
       "status": 1,
@@ -808,6 +813,9 @@
                 "procent_days": 0,
                 "total_price": 10.5
               }
+            },
+            "voiceCount": {
+              "EE_UK": 6
             }
           }
         ],
@@ -850,7 +858,8 @@
     "params": {
       "country": "UK",
       "dtype": "week",
-      "dcount": 1
+      "dcount": 1,
+      "voicecount": 1
     },
     "response": {
       "status": 1,
@@ -860,7 +869,10 @@
             "EE_UK": 18,
             "Vodafone_UK": 3
           },
-          "Total": 21
+          "Total": 21,
+          "AmountVoice": {
+            "EE_UK": 6
+          }
         }
       }
     },
@@ -944,7 +956,8 @@
       "country": "UK",
       "service": "opt20",
       "provider": "EE_UK",
-      "partner_key": "partnerkeyhere"
+      "partner_key": "partnerkeyhere",
+      "voice": 1
     },
     "response": {
       "status": 1,
@@ -970,9 +983,10 @@
       "dtype": "week",
       "dcount": 1,
       "country": "UK",
-      "services": "opt20,opt77",
+      "services": "opt20,opt29",
       "provider": "EE_UK",
-      "partner_key": "partnerkeyhere"
+      "partner_key": "partnerkeyhere",
+      "voice": 1
     },
     "response": {
       "status": 1,
@@ -1028,19 +1042,20 @@
       "data": [
         {
           "id": 40300,
-          "scode": "opt16",
-          "sname": "Instagram",
+          "scode": "opt20",
+          "sname": "WhatsApp",
           "state": 0,
-          "pnumber": "9096068511",
-          "ccode": "+7",
-          "cname": "KZ",
+          "pnumber": "7700900123",
+          "ccode": "+44",
+          "cname": "UK",
           "hasnewsms": false,
           "until": 1587552240,
           "canprolong": true,
           "canprolongmax": 162,
           "canprolonguntil": 1634883780,
           "lastonline": 1586947920,
-          "provider": "EE_UK"
+          "provider": "EE_UK",
+          "voice": true
         }
       ]
     },
