@@ -669,7 +669,9 @@
     "path": "/api/rent.php",
     "method": "GET",
     "action": "get_default_services",
-    "params": {},
+    "params": {
+      "exclusive": 1
+    },
     "response": {
       "status": 1,
       "data": [
@@ -748,7 +750,8 @@
       "country": "KZ",
       "dtype": "week",
       "dcount": 1,
-      "extend": "1"
+      "extend": "1",
+      "exclusive": 1
     },
     "response": {
       "status": 1,
@@ -784,7 +787,8 @@
       "dcount": 1,
       "extend": "1",
       "operator_prices": 1,
-      "voicecount": 1
+      "voicecount": 1,
+      "exclusive": 1
     },
     "response": {
       "status": 1,
@@ -839,7 +843,8 @@
     "params": {
       "country": "KZ",
       "dtype": "week",
-      "dcount": 1
+      "dcount": 1,
+      "exclusive": 1
     },
     "response": {
       "status": 1,
@@ -859,7 +864,8 @@
       "country": "UK",
       "dtype": "week",
       "dcount": 1,
-      "voicecount": 1
+      "voicecount": 1,
+      "exclusive": 1
     },
     "response": {
       "status": 1,
