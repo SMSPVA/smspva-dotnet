@@ -5,7 +5,7 @@ Official C# and .NET client for [SMSPVA](https://smspva.com/), a service for rec
 ## Installation
 
 ```sh
-dotnet add package Smspva.Sdk --version 0.2.0
+dotnet add package Smspva.Sdk --version 0.3.0
 ```
 
 [Sign in to your SMSPVA account](https://smspva.com/signin.html), open **Profile and ApiKey**, and set **`SMSPVA_API_KEY`** in your server environment. Keep it out of source control. The example reads your balance and reference lists; it does not create an order.
@@ -132,3 +132,18 @@ var stock = await client.Rental.GetCountWithProvidersAsync(new RentalGetCountWit
 Use `VoiceCount` and `Voice` in requests. The SDK sends `voicecount` and `voice` on the wire. With `voicecount=1`, the result includes `AmountVoice` per operator. Subtract it from `Amount` for SMS-only stock. A missing operator in the voice breakdown counts as zero. The other rental catalogs use `voiceCount`.
 
 For single or multi-service creation, omit `voice` or use `0` for any number, `-1` for SMS only, and `1` for SMS and calls. Service restrictions apply even when stock is positive. One unsupported service rejects the entire voice request. Check the assigned number in `orders` where `voice` can be true, false or null (unknown). Rental modes differ from Activation V2.
+
+## Full Number Exclusive (opt5001)
+
+Rental catalogs and stock totals exclude `opt5001` by default. Set `exclusive=1` to include it where available. This example checks prices for two weeks in the UK without placing an order.
+
+```csharp
+var catalog = await client.Rental.GetDataWithProvidersAsync(
+    new RentalGetDataWithProvidersRequest("UK") {
+        Dtype = "week", Dcount = 2, OperatorPrices = 1, Exclusive = 1
+    });
+```
+
+Use `operator_prices[provider].total_price` for your chosen provider. The first seven days use the `opt5001` rate. From day eight, the `opt5000` rate applies for that country and provider. Extensions and restorations always use that rate and keep the exclusive benefits. Multiplying `price_day` by the full duration can overstate the price.
+
+For `get_country_by_service` and `create`, specify `service=opt5001` directly. Neither requires `exclusive`. The paid `create_multi` operation accepts neither `opt5000` nor `opt5001` in any mode.

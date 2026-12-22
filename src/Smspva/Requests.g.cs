@@ -174,6 +174,15 @@ public sealed record ActivationBlockNumberRequest([property: JsonPropertyName("o
     };
 }
 
+public sealed record RentalGetDefaultServicesRequest() : ISmspvaRequest
+{
+    [JsonPropertyName("exclusive")] public long? Exclusive { get; init; }
+    public IReadOnlyDictionary<string, object?> ToParameters() => new Dictionary<string, object?>
+    {
+        ["exclusive"] = Exclusive,
+    };
+}
+
 public sealed record RentalGetCountriesByServiceRequest([property: JsonPropertyName("service")] string Service, [property: JsonPropertyName("dtype")] string Dtype) : ISmspvaRequest
 {
     [JsonPropertyName("dcount")] public long? Dcount { get; init; }
@@ -194,12 +203,14 @@ public sealed record RentalGetDataRequest([property: JsonPropertyName("country")
     [JsonPropertyName("dtype")] public string? Dtype { get; init; }
     [JsonPropertyName("dcount")] public long? Dcount { get; init; }
     [JsonPropertyName("extend")] public string? Extend { get; init; }
+    [JsonPropertyName("exclusive")] public long? Exclusive { get; init; }
     public IReadOnlyDictionary<string, object?> ToParameters() => new Dictionary<string, object?>
     {
         ["country"] = Country,
         ["dtype"] = Dtype,
         ["dcount"] = Dcount,
         ["extend"] = Extend,
+        ["exclusive"] = Exclusive,
     };
 }
 
@@ -210,6 +221,7 @@ public sealed record RentalGetDataWithProvidersRequest([property: JsonPropertyNa
     [JsonPropertyName("extend")] public string? Extend { get; init; }
     [JsonPropertyName("operator_prices")] public long? OperatorPrices { get; init; }
     [JsonPropertyName("voicecount")] public long? VoiceCount { get; init; }
+    [JsonPropertyName("exclusive")] public long? Exclusive { get; init; }
     public IReadOnlyDictionary<string, object?> ToParameters() => new Dictionary<string, object?>
     {
         ["country"] = Country,
@@ -218,6 +230,7 @@ public sealed record RentalGetDataWithProvidersRequest([property: JsonPropertyNa
         ["extend"] = Extend,
         ["operator_prices"] = OperatorPrices,
         ["voicecount"] = VoiceCount,
+        ["exclusive"] = Exclusive,
     };
 }
 
@@ -225,11 +238,13 @@ public sealed record RentalGetCountRequest([property: JsonPropertyName("country"
 {
     [JsonPropertyName("dtype")] public string? Dtype { get; init; }
     [JsonPropertyName("dcount")] public long? Dcount { get; init; }
+    [JsonPropertyName("exclusive")] public long? Exclusive { get; init; }
     public IReadOnlyDictionary<string, object?> ToParameters() => new Dictionary<string, object?>
     {
         ["country"] = Country,
         ["dtype"] = Dtype,
         ["dcount"] = Dcount,
+        ["exclusive"] = Exclusive,
     };
 }
 
@@ -238,12 +253,14 @@ public sealed record RentalGetCountWithProvidersRequest([property: JsonPropertyN
     [JsonPropertyName("dtype")] public string? Dtype { get; init; }
     [JsonPropertyName("dcount")] public long? Dcount { get; init; }
     [JsonPropertyName("voicecount")] public long? VoiceCount { get; init; }
+    [JsonPropertyName("exclusive")] public long? Exclusive { get; init; }
     public IReadOnlyDictionary<string, object?> ToParameters() => new Dictionary<string, object?>
     {
         ["country"] = Country,
         ["dtype"] = Dtype,
         ["dcount"] = Dcount,
         ["voicecount"] = VoiceCount,
+        ["exclusive"] = Exclusive,
     };
 }
 

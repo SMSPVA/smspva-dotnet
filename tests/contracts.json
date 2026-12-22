@@ -2,7 +2,7 @@
   "version": 1,
   "sources": {
     "activation": "237cd2d9ab51b8958d1a1474bb02e1d430ddfbc86bcb7eb20a05d0ba25b73171",
-    "rental": "3489e8a59bc10b60b5eaf73b9b2c492b94aa600badb19c650e8112810ac8e4ea",
+    "rental": "afeca75f7afa7886e7901784cb06ad986d0f8fd1b798b3b3650c1d530f5a21e6",
     "email": "6535e673f8abdd399cd8c839ccb7d1da3a861392467f76321c6ad0d257f401a5"
   },
   "operations": {
@@ -691,7 +691,22 @@
       "method": "GET",
       "baseUrl": "https://smspva.com",
       "auth": "none",
-      "params": [],
+      "params": [
+        {
+          "name": "exclusive",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "default": 0,
+            "example": 1
+          }
+        }
+      ],
       "action": "get_default_services",
       "pending": false,
       "noStock": false,
@@ -808,6 +823,20 @@
             "type": "string",
             "example": "1"
           }
+        },
+        {
+          "name": "exclusive",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "default": 0,
+            "example": 1
+          }
         }
       ],
       "action": "getdata",
@@ -883,6 +912,20 @@
             "default": 0,
             "example": 1
           }
+        },
+        {
+          "name": "exclusive",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "default": 0,
+            "example": 1
+          }
         }
       ],
       "action": "getdataWithProviders",
@@ -925,6 +968,20 @@
           "schema": {
             "example": 1,
             "type": "integer"
+          }
+        },
+        {
+          "name": "exclusive",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "default": 0,
+            "example": 1
           }
         }
       ],
@@ -972,6 +1029,20 @@
         },
         {
           "name": "voicecount",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "default": 0,
+            "example": 1
+          }
+        },
+        {
+          "name": "exclusive",
           "in": "query",
           "required": false,
           "schema": {

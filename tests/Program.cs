@@ -27,6 +27,7 @@ foreach(var fixture in fixtures.EnumerateArray()) {
     var operation=operations.GetProperty(fixture.GetProperty("key").GetString()!);
     var resource=typeof(SmspvaClient).GetProperty(char.ToUpperInvariant(family[0])+family[1..])!.GetValue(client)!;
     var name=fixture.GetProperty("jsName").GetString()!;
+    if (family == "rental" && name == "getDefaultServices") name += "WithParams";
     var method=resource.GetType().GetMethod(char.ToUpperInvariant(name[0])+name[1..]+"Async")!;
     var methodArgs=new List<object?>();
     var input=fixture.GetProperty("params");
@@ -83,6 +84,14 @@ foreach (long? mode in new long?[]{null, -1, 0, 1}) {
 }
 await Throws<ValidationException>(()=>edge.Rental.CreateAsync(new RentalCreateRequest("week",1,"UK","opt20"){Voice=2}));
 await Throws<ValidationException>(()=>edge.Rental.GetCountWithProvidersAsync(new RentalGetCountWithProvidersRequest("UK"){VoiceCount=-1}));
+tests++;
+await edge.Rental.GetDefaultServicesAsync();
+Check(!seen[^1].Uri.Query.Contains("exclusive="), "unexpected exclusive flag");
+foreach (var value in new long[]{0, 1}) {
+    await edge.Rental.GetDefaultServicesWithParamsAsync(new RentalGetDefaultServicesRequest {Exclusive=value});
+    Check(seen[^1].Uri.Query.Contains($"exclusive={value}"), "exclusive flag changed");
+}
+await Throws<ValidationException>(()=>edge.Rental.GetDefaultServicesWithParamsAsync(new RentalGetDefaultServicesRequest {Exclusive=2}));
 tests++;
 await edge.Email.GetDataAsync(new EmailGetDataRequest {Pcode=""});
 Check(!seen[^1].Uri.Query.Contains("pcode",StringComparison.Ordinal),"empty pcode must be omitted");

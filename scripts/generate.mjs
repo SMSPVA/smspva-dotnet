@@ -17,9 +17,12 @@ for (const family of ['activation','rental','email']) {
       requests += `    public IReadOnlyDictionary<string, object?> ToParameters() => new Dictionary<string, object?>\n    {\n${op.params.map(p=>`        [${JSON.stringify(p.name)}] = ${property(p.name)},`).join('\n')}\n    };\n}\n\n`;
     }
     resources += `    /// <summary>${op.method} ${op.path}${op.action?'?method='+op.action:''}. ${op.stateful?'Changes state or may incur charges.':'Read operation.'}</summary>\n`;
+    // A separate typed method keeps old positional options and null calls unambiguous.
+    const filtered = key === 'rental.getDefaultServices';
+    if (filtered) resources += '    public Task<JsonElement> GetDefaultServicesAsync(RequestOptions? options = null, CancellationToken cancellationToken = default)\n        => _client.RequestAsync("rental.getDefaultServices", SmspvaClient.EmptyParameters, options, cancellationToken);\n\n';
     const argument = op.params.length ? `${request}${required.length?'':'?'} request${required.length?'':' = null'}, ` : '';
     const values = op.params.length ? (required.length?'request.ToParameters()':'request?.ToParameters() ?? SmspvaClient.EmptyParameters') : 'SmspvaClient.EmptyParameters';
-    resources += `    public Task<JsonElement> ${pascal(op.jsName)}Async(${argument}RequestOptions? options = null, CancellationToken cancellationToken = default)\n        => _client.RequestAsync(${JSON.stringify(key)}, ${values}, options, cancellationToken);\n\n`;
+    resources += `    public Task<JsonElement> ${pascal(op.jsName)}${filtered ? 'WithParams' : ''}Async(${argument}RequestOptions? options = null, CancellationToken cancellationToken = default)\n        => _client.RequestAsync(${JSON.stringify(key)}, ${values}, options, cancellationToken);\n\n`;
   }
   resources += '}\n\n';
 }

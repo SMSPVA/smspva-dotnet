@@ -121,6 +121,9 @@ public sealed partial class RentalResource
     public Task<JsonElement> GetDefaultServicesAsync(RequestOptions? options = null, CancellationToken cancellationToken = default)
         => _client.RequestAsync("rental.getDefaultServices", SmspvaClient.EmptyParameters, options, cancellationToken);
 
+    public Task<JsonElement> GetDefaultServicesWithParamsAsync(RentalGetDefaultServicesRequest? request = null, RequestOptions? options = null, CancellationToken cancellationToken = default)
+        => _client.RequestAsync("rental.getDefaultServices", request?.ToParameters() ?? SmspvaClient.EmptyParameters, options, cancellationToken);
+
     /// <summary>GET /api/rent.php?method=get_country_by_service. Read operation.</summary>
     public Task<JsonElement> GetCountriesByServiceAsync(RentalGetCountriesByServiceRequest request, RequestOptions? options = null, CancellationToken cancellationToken = default)
         => _client.RequestAsync("rental.getCountriesByService", request.ToParameters(), options, cancellationToken);
